@@ -7,9 +7,9 @@ namespace MiniSupermarket.API.Controllers
     [ApiController]
     public class CustomersController : ControllerBase
     {
-
-        // Dữ liệu mẫu lưu tạm trên RAM (In-Memory) phục vụ kiểm thử
-        private static readonly List<Customer> _customers = new() {
+        // Dữ liệu mẫu lưu tạm trên RAM (In-Memory)
+        private static readonly List<Customer> _customers = new()
+        {
             new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "Quận 1, TP. HCM", RewardPoints = 150, MembershipRank = "Vàng" },
             new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "Quận 3, TP. HCM", RewardPoints = 50, MembershipRank = "Bạc" },
             new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "Quận Gò Vấp, TP. HCM", RewardPoints = 10, MembershipRank = "Chuẩn" },
@@ -17,14 +17,14 @@ namespace MiniSupermarket.API.Controllers
             new Customer { CustomerId = 5, CustomerName = "Võ Thành Nam", PhoneNumber = "0909567890", Address = "Quận Phú Nhuận, TP. HCM", RewardPoints = 80, MembershipRank = "Bạc" }
         };
 
-        // 1. READ: Lấy toàn bộ danh sách khách hàng (GET /api/customers)
+        // 1. READ: Lấy toàn bộ (GET /api/customers)
         [HttpGet]
         public IActionResult GetAll()
         {
             return Ok(_customers);
         }
 
-        // 2. READ: Lấy chi tiết một khách hàng theo ID (GET /api/customers/{id})
+        // 2. READ: Lấy theo ID (GET /api/customers/{id})
         [HttpGet("{id}")]
         public IActionResult GetById(int id)
         {
@@ -36,7 +36,7 @@ namespace MiniSupermarket.API.Controllers
             return Ok(customer);
         }
 
-        // 3. SEARCH: Tìm kiếm khách hàng theo Tên hoặc Số điện thoại (GET /api/customers/search?keyword=...)
+        // 3. SEARCH: Tìm theo Tên hoặc SĐT (GET /api/customers/search?keyword=...)
         [HttpGet("search")]
         public IActionResult Search([FromQuery] string keyword)
         {
@@ -47,14 +47,13 @@ namespace MiniSupermarket.API.Controllers
 
             var result = _customers
                 .Where(c => c.CustomerName.Contains(keyword, StringComparison.OrdinalIgnoreCase)
-
                          || c.PhoneNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase))
-| ---|
+                .ToList();
 
             return Ok(result);
         }
 
-        // 4. CREATE: Thêm mới khách hàng (POST /api/customers)
+        // 4. CREATE: Thêm mới (POST /api/customers)
         [HttpPost]
         public IActionResult Create([FromBody] Customer newCustomer)
         {
@@ -63,20 +62,19 @@ namespace MiniSupermarket.API.Controllers
                 return BadRequest(new { message = "Tên khách hàng và số điện thoại không được để trống!" });
             }
 
-            // Kiểm tra trùng số điện thoại
+            // Kiểm tra trùng số điện thoại -> 409 Conflict
             if (_customers.Any(c => c.PhoneNumber == newCustomer.PhoneNumber))
             {
                 return Conflict(new { message = "Số điện thoại này đã tồn tại trong hệ thống!" });
             }
 
-            // Tự động tăng ID
             newCustomer.CustomerId = _customers.Count > 0 ? _customers.Max(c => c.CustomerId) + 1 : 1;
             _customers.Add(newCustomer);
 
             return CreatedAtAction(nameof(GetById), new { id = newCustomer.CustomerId }, newCustomer);
         }
 
-        // 5. UPDATE: Cập nhật thông tin khách hàng (PUT /api/customers/{id})
+        // 5. UPDATE: Cập nhật (PUT /api/customers/{id})
         [HttpPut("{id}")]
         public IActionResult Update(int id, [FromBody] Customer updateCustomer)
         {
@@ -95,7 +93,7 @@ namespace MiniSupermarket.API.Controllers
             return NoContent();
         }
 
-        // 6. DELETE: Xóa khách hàng theo ID (DELETE /api/customers/{id})
+        // 6. DELETE: Xóa (DELETE /api/customers/{id})
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {

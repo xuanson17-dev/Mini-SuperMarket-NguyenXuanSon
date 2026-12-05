@@ -1,14 +1,13 @@
 ﻿using System.Net.Http.Json;
-using System.Windows.Forms;
 
 namespace MiniSupermarket.WinForms
 {
     public partial class FormCustomerManagement : Form
     {
-        // Kết nối đến API /api/customers (Đảm bảo Port khớp với Backend của bạn)
+        // Đổi 7123 thành port của API trên máy bạn
         private static readonly HttpClient _client = new HttpClient
         {
-            BaseAddress = new Uri("https://localhost:7123/api/")
+            BaseAddress = new Uri("https://localhost:7055/api/")
         };
 
         public FormCustomerManagement()
@@ -16,13 +15,11 @@ namespace MiniSupermarket.WinForms
             InitializeComponent();
         }
 
-        // Tự động tải danh sách khách hàng khi mở Form
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {
             await LoadCustomersAsync();
         }
 
-        // Hàm dùng chung: Gọi API GET lấy danh sách khách hàng đổ lên DataGridView
         private async Task LoadCustomersAsync()
         {
             try
@@ -36,13 +33,12 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Nút Tải lại danh sách
         private async void btnLoad_Click(object sender, EventArgs e)
         {
             await LoadCustomersAsync();
         }
 
-        // Khi click vào một dòng trên DataGridView: Hiển thị dữ liệu lên các ô nhập liệu
+        // Click dòng: hiển thị lên các ô nhập liệu
         private void dgvCustomers_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -57,7 +53,7 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Nút THÊM MỚI (CREATE)
+        // THÊM MỚI
         private async void btnAdd_Click(object sender, EventArgs e)
         {
             int.TryParse(txtRewardPoints.Text, out int points);
@@ -84,7 +80,7 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Nút CẬP NHẬT (UPDATE)
+        // CẬP NHẬT
         private async void btnUpdate_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtCustomerId.Text))
@@ -119,7 +115,7 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Nút XÓA (DELETE)
+        // XÓA
         private async void btnDelete_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtCustomerId.Text))
@@ -146,7 +142,7 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Nút TÌM KIẾM (SEARCH theo Tên hoặc Số điện thoại)
+        // TÌM KIẾM theo Tên hoặc SĐT
         private async void btnSearch_Click(object sender, EventArgs e)
         {
             string keyword = txtKeyword.Text.Trim();
@@ -158,7 +154,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                var result = await _client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={Uri.EscapeDataString(keyword)}");
+                var result = await _client.GetFromJsonAsync<List<CustomerDto>>(
+                    $"customers/search?keyword={Uri.EscapeDataString(keyword)}");
                 dgvCustomers.DataSource = result;
             }
             catch (Exception)
@@ -167,7 +164,6 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Hàm phụ trợ: Xóa trắng các ô nhập liệu
         private void ClearInputs()
         {
             txtCustomerId.Text = "";
@@ -179,7 +175,7 @@ namespace MiniSupermarket.WinForms
         }
     }
 
-    // Lớp DTO trung gian tại Client hứng dữ liệu JSON trả về từ Server
+    // DTO hứng dữ liệu JSON trả về từ Server
     public class CustomerDto
     {
         public int CustomerId { get; set; }

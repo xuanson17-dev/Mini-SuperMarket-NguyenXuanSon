@@ -1,16 +1,13 @@
-﻿namespace MiniSupermarket.WinForms
+﻿#nullable disable
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace MiniSupermarket.WinForms
 {
     partial class FormCategoryManagement
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,192 +17,146 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            dgvCategories = new DataGridView();
-            txtId = new TextBox();
-            txtCategoryName = new TextBox();
-            txtDescription = new TextBox();
-            txtKeyword = new TextBox();
-            taidulieu = new Button();
-            them = new Button();
-            sua = new Button();
-            xoa = new Button();
-            search = new Button();
-            madanhmuc = new Label();
-            tendanhmuc = new Label();
-            mota = new Label();
-            timkiem = new Label();
-            ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
-            SuspendLayout();
-            // 
-            // dgvCategories
-            // 
-            dgvCategories.AccessibleName = "";
-            dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(12, 42);
-            dgvCategories.Name = "dgvCategories";
-            dgvCategories.RowHeadersWidth = 51;
-            dgvCategories.Size = new Size(776, 475);
-            dgvCategories.TabIndex = 0;
-            // 
-            // txtId
-            // 
-            txtId.Location = new Point(140, 113);
-            txtId.Name = "txtId";
-            txtId.Size = new Size(125, 27);
-            txtId.TabIndex = 1;
-            txtId.TextChanged += textBox1_TextChanged;
-            // 
-            // txtCategoryName
-            // 
-            txtCategoryName.Location = new Point(272, 111);
-            txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(125, 27);
-            txtCategoryName.TabIndex = 2;
-            // 
-            // txtDescription
-            // 
-            txtDescription.Location = new Point(140, 189);
-            txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(125, 27);
-            txtDescription.TabIndex = 3;
-            // 
-            // txtKeyword
-            // 
-            txtKeyword.Location = new Point(283, 189);
-            txtKeyword.Name = "txtKeyword";
-            txtKeyword.Size = new Size(125, 27);
-            txtKeyword.TabIndex = 4;
-            // 
-            // taidulieu
-            // 
-            taidulieu.Location = new Point(629, 111);
-            taidulieu.Name = "taidulieu";
-            taidulieu.Size = new Size(94, 29);
-            taidulieu.TabIndex = 5;
-            taidulieu.Text = "button1";
-            taidulieu.UseVisualStyleBackColor = true;
-            // 
-            // them
-            // 
-            them.Location = new Point(620, 215);
-            them.Name = "them";
-            them.Size = new Size(94, 29);
-            them.TabIndex = 6;
-            them.Text = "button2";
-            them.UseVisualStyleBackColor = true;
-            // 
-            // sua
-            // 
-            sua.Location = new Point(626, 315);
-            sua.Name = "sua";
-            sua.Size = new Size(94, 29);
-            sua.TabIndex = 7;
-            sua.Text = "button3";
-            sua.UseVisualStyleBackColor = true;
-            // 
-            // xoa
-            // 
-            xoa.Location = new Point(483, 387);
-            xoa.Name = "xoa";
-            xoa.Size = new Size(94, 29);
-            xoa.TabIndex = 8;
-            xoa.Text = "button4";
-            xoa.UseVisualStyleBackColor = true;
-            // 
-            // search
-            // 
-            search.Location = new Point(694, 387);
-            search.Name = "search";
-            search.Size = new Size(94, 29);
-            search.TabIndex = 9;
-            search.Text = "button5";
-            search.UseVisualStyleBackColor = true;
-            // 
-            // madanhmuc
-            // 
-            madanhmuc.AutoSize = true;
-            madanhmuc.Location = new Point(140, 296);
-            madanhmuc.Name = "madanhmuc";
-            madanhmuc.Size = new Size(50, 20);
-            madanhmuc.TabIndex = 10;
-            madanhmuc.Text = "label1";
-            // 
-            // tendanhmuc
-            // 
-            tendanhmuc.AutoSize = true;
-            tendanhmuc.Location = new Point(283, 296);
-            tendanhmuc.Name = "tendanhmuc";
-            tendanhmuc.Size = new Size(50, 20);
-            tendanhmuc.TabIndex = 11;
-            tendanhmuc.Text = "label2";
-            // 
-            // mota
-            // 
-            mota.AutoSize = true;
-            mota.Location = new Point(140, 378);
-            mota.Name = "mota";
-            mota.Size = new Size(50, 20);
-            mota.TabIndex = 12;
-            mota.Text = "label3";
-            // 
-            // timkiem
-            // 
-            timkiem.AutoSize = true;
-            timkiem.Location = new Point(283, 366);
-            timkiem.Name = "timkiem";
-            timkiem.Size = new Size(50, 20);
-            timkiem.TabIndex = 13;
-            timkiem.Text = "label4";
-            // 
-            // FormCategoryManagement
-            // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 541);
-            Controls.Add(timkiem);
-            Controls.Add(mota);
-            Controls.Add(tendanhmuc);
-            Controls.Add(madanhmuc);
-            Controls.Add(search);
-            Controls.Add(xoa);
-            Controls.Add(sua);
-            Controls.Add(them);
-            Controls.Add(taidulieu);
-            Controls.Add(txtKeyword);
-            Controls.Add(txtDescription);
-            Controls.Add(txtCategoryName);
-            Controls.Add(txtId);
-            Controls.Add(dgvCategories);
-            Name = "FormCategoryManagement";
-            Text = "FormCategoryManagement";
-            ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
-            ResumeLayout(false);
-            PerformLayout();
-        }
+            this.dgvCategories = new DataGridView();
+            this.txtId = new TextBox();
+            this.txtCategoryName = new TextBox();
+            this.txtDescription = new TextBox();
+            this.txtKeyword = new TextBox();
+            this.btnLoad = new Button();
+            this.btnAdd = new Button();
+            this.btnUpdate = new Button();
+            this.btnDelete = new Button();
+            this.btnSearch = new Button();
+            this.lblKeyword = new Label();
+            this.lblId = new Label();
+            this.lblName = new Label();
+            this.lblDesc = new Label();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCategories)).BeginInit();
+            this.SuspendLayout();
 
-        #endregion
+            // lblKeyword
+            this.lblKeyword.AutoSize = true;
+            this.lblKeyword.Location = new Point(20, 18);
+            this.lblKeyword.Text = "Từ khóa:";
+
+            // txtKeyword
+            this.txtKeyword.Location = new Point(90, 14);
+            this.txtKeyword.Size = new Size(280, 27);
+            this.txtKeyword.Name = "txtKeyword";
+
+            // btnSearch
+            this.btnSearch.Location = new Point(380, 12);
+            this.btnSearch.Size = new Size(100, 31);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Text = "Tìm kiếm";
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+
+            // btnLoad
+            this.btnLoad.Location = new Point(490, 12);
+            this.btnLoad.Size = new Size(100, 31);
+            this.btnLoad.Name = "btnLoad";
+            this.btnLoad.Text = "Tải lại";
+            this.btnLoad.Click += new System.EventHandler(this.btnLoad_Click);
+
+            // dgvCategories
+            this.dgvCategories.Location = new Point(20, 55);
+            this.dgvCategories.Size = new Size(760, 250);
+            this.dgvCategories.Name = "dgvCategories";
+            this.dgvCategories.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            this.dgvCategories.AllowUserToAddRows = false;
+            this.dgvCategories.ReadOnly = true;
+            this.dgvCategories.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvCategories.CellClick += new DataGridViewCellEventHandler(this.dgvCategories_CellClick);
+
+            // lblId + txtId
+            this.lblId.AutoSize = true;
+            this.lblId.Location = new Point(20, 325);
+            this.lblId.Text = "Mã:";
+            this.txtId.Location = new Point(140, 321);
+            this.txtId.Size = new Size(250, 27);
+            this.txtId.Name = "txtId";
+            this.txtId.ReadOnly = true;
+
+            // lblName + txtCategoryName
+            this.lblName.AutoSize = true;
+            this.lblName.Location = new Point(20, 365);
+            this.lblName.Text = "Tên nhóm hàng:";
+            this.txtCategoryName.Location = new Point(140, 361);
+            this.txtCategoryName.Size = new Size(400, 27);
+            this.txtCategoryName.Name = "txtCategoryName";
+
+            // lblDesc + txtDescription
+            this.lblDesc.AutoSize = true;
+            this.lblDesc.Location = new Point(20, 405);
+            this.lblDesc.Text = "Mô tả:";
+            this.txtDescription.Location = new Point(140, 401);
+            this.txtDescription.Size = new Size(400, 27);
+            this.txtDescription.Name = "txtDescription";
+
+            // btnAdd
+            this.btnAdd.Location = new Point(140, 450);
+            this.btnAdd.Size = new Size(100, 35);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Text = "Thêm";
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+
+            // btnUpdate
+            this.btnUpdate.Location = new Point(250, 450);
+            this.btnUpdate.Size = new Size(100, 35);
+            this.btnUpdate.Name = "btnUpdate";
+            this.btnUpdate.Text = "Cập nhật";
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
+
+            // btnDelete
+            this.btnDelete.Location = new Point(360, 450);
+            this.btnDelete.Size = new Size(100, 35);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Text = "Xóa";
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+
+            // FormCategoryManagement
+            this.AutoScaleDimensions = new SizeF(8F, 20F);
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.ClientSize = new Size(800, 510);
+            this.Controls.Add(this.lblKeyword);
+            this.Controls.Add(this.txtKeyword);
+            this.Controls.Add(this.btnSearch);
+            this.Controls.Add(this.btnLoad);
+            this.Controls.Add(this.dgvCategories);
+            this.Controls.Add(this.lblId);
+            this.Controls.Add(this.txtId);
+            this.Controls.Add(this.lblName);
+            this.Controls.Add(this.txtCategoryName);
+            this.Controls.Add(this.lblDesc);
+            this.Controls.Add(this.txtDescription);
+            this.Controls.Add(this.btnAdd);
+            this.Controls.Add(this.btnUpdate);
+            this.Controls.Add(this.btnDelete);
+            this.Name = "FormCategoryManagement";
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.Text = "Quản lý nhóm hàng";
+            this.Load += new System.EventHandler(this.FormCategoryManagement_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCategories)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+        }
 
         private DataGridView dgvCategories;
         private TextBox txtId;
         private TextBox txtCategoryName;
         private TextBox txtDescription;
         private TextBox txtKeyword;
-        private Button taidulieu;
-        private Button them;
-        private Button sua;
-        private Button xoa;
-        private Button search;
-        private Label madanhmuc;
-        private Label tendanhmuc;
-        private Label mota;
-        private Label timkiem;
+        private Button btnLoad;
+        private Button btnAdd;
+        private Button btnUpdate;
+        private Button btnDelete;
+        private Button btnSearch;
+        private Label lblKeyword;
+        private Label lblId;
+        private Label lblName;
+        private Label lblDesc;
     }
 }
