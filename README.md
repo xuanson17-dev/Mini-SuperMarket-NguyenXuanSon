@@ -30,7 +30,7 @@ Dự án được tổ chức theo mô hình phân tầng chuẩn mực gồm 2 
 
 ## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
 ```text
-Mini-SuperMarket-NguyenXuanSon/
+Mini-SuperMarket-NguyenXuanSon-2124110317/
 │
 ├── MiniSupermarket.API/                # Dự án Backend Web API
 │   ├── Models/
