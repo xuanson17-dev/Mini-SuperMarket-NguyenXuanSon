@@ -10,7 +10,7 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormCategoryManagement : Form
     {
-        // Kết nối Web API
+        private readonly HttpClient _client = new HttpClient 
         private static readonly HttpClient _client = new HttpClient
         {
             BaseAddress = new Uri("https://localhost:7123/api/")
