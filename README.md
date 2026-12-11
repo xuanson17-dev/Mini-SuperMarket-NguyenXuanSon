@@ -38,11 +38,46 @@ Mini-SuperMarket-NguyenXuanSon-2124110317/
 │   │   └── Customer.cs                 # Thực thể Khách hàng thân thiết
 │   ├── Controllers/
 │   │   ├── CategoriesController.cs     # API CRUD & Tìm kiếm Nhóm hàng
-│   │   └── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT
+│   │   ├── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT
+│   │   └── AuthController.cs           # API Đăng nhập và cấp JWT
 │   └── Program.cs                      # Cấu hình dịch vụ & Swagger UI
 │
 ├── MiniSupermarket.WinForms/           # Dự án Frontend Windows Forms
 │   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search)
-│   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
+│   ├── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
+│   ├── FormLogin.cs                    # Giao diện Đăng nhập
+│   └── SessionManager.cs               # Quản lý phiên làm việc
 │
 └── README.md                           # Tài liệu mô tả dự án
+
+```
+
+
+---
+
+
+## 📅 4. Tính năng Mới (Buổi 2 – Bảo mật và phân quyền JWT)
+Trong buổi thực hành thứ hai, các tính năng bảo mật và phân quyền đã được triển khai:
+- Thêm `AuthController` với chức năng đăng nhập và cấp JWT cho tài khoản `admin` và `cashier`.
+- Bảo vệ API bằng `[Authorize]` và phân quyền theo vai trò `Admin`/`Cashier`.
+- Bổ sung validation bằng Data Annotations cho thực thể Khách hàng.
+- Thêm màn hình `FormLogin` và `SessionManager` trên WinForms.
+- WinForms tự động đính kèm Bearer Token khi gọi API và khóa chức năng xóa khách hàng đối với Cashier.
+
+
+---
+
+
+## 📜 5. Hướng dẫn Cài đặt và Chạy Dự án
+1. Clone repository về máy của bạn.
+2. Mở Solution trong Visual Studio.
+3. Chạy dự án `MiniSupermarket.API` để khởi động Web API.
+4. Chạy dự án `MiniSupermarket.WinForms` để mở ứng dụng quản lý.
+5. Sử dụng tài khoản `admin` hoặc `cashier` để đăng nhập và trải nghiệm các tính năng.
+
+
+---
+
+
+## 📞 6. Liên hệ
+Nếu bạn có bất kỳ câu hỏi nào về dự án, vui lòng liên hệ với tôi qua email: [your-email@example.com].
