@@ -4,12 +4,6 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormCategoryManagement : Form
     {
-        // Đổi 7123 thành port của API trên máy bạn
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7055/api/")
-        };
-
         public FormCategoryManagement()
         {
             InitializeComponent();
@@ -26,7 +20,8 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                var categories = await _client.GetFromJsonAsync<List<CategoryDto>>("categories");
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                var categories = await client.GetFromJsonAsync<List<CategoryDto>>("categories");
                 dgvCategories.DataSource = categories;
             }
             catch (Exception ex)
@@ -60,7 +55,8 @@ namespace MiniSupermarket.WinForms
                 CategoryName = txtCategoryName.Text,
                 Description = txtDescription.Text
             };
-            var response = await _client.PostAsJsonAsync("categories", newCat);
+            using var client = ApiClientService.CreateAuthenticatedClient();
+            var response = await client.PostAsJsonAsync("categories", newCat);
             if (response.IsSuccessStatusCode)
             {
                 MessageBox.Show("Thêm mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -88,7 +84,8 @@ namespace MiniSupermarket.WinForms
                 CategoryName = txtCategoryName.Text,
                 Description = txtDescription.Text
             };
-            var response = await _client.PutAsJsonAsync($"categories/{id}", updateCat);
+            using var client = ApiClientService.CreateAuthenticatedClient();
+            var response = await client.PutAsJsonAsync($"categories/{id}", updateCat);
             if (response.IsSuccessStatusCode)
             {
                 MessageBox.Show("Cập nhật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -113,7 +110,8 @@ namespace MiniSupermarket.WinForms
             var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm == DialogResult.Yes)
             {
-                var response = await _client.DeleteAsync($"categories/{id}");
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                var response = await client.DeleteAsync($"categories/{id}");
                 if (response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -138,7 +136,8 @@ namespace MiniSupermarket.WinForms
             }
             try
             {
-                var result = await _client.GetFromJsonAsync<List<CategoryDto>>(
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                var result = await client.GetFromJsonAsync<List<CategoryDto>>(
                     $"categories/search?keyword={Uri.EscapeDataString(keyword)}");
                 dgvCategories.DataSource = result;
             }
