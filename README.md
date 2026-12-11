@@ -80,4 +80,4 @@ Trong buổi thực hành thứ hai, các tính năng bảo mật và phân quy�
 
 
 ## 📞 6. Liên hệ
-Nếu bạn có bất kỳ câu hỏi nào về dự án, vui lòng liên hệ với tôi qua email: [your-email@example.com].
+Nếu bạn có bất kỳ câu hỏi nào về dự án, vui lòng liên hệ với tôi qua email: [nguyenxuanson11072005@gmail.com].
